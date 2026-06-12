@@ -29,7 +29,7 @@ specialtyController.registerEspecialties = async (req, res) => {
         await newSpecialty.save();
 
 
-        res.status(200).json({ message: "Specialty saved"});
+        res.status(200).json({ message: "Specialty saved" });
     } catch (error) {
         console.log(error)
         return res.status(500).json({ message: "Internal server error" });
@@ -60,16 +60,18 @@ specialtyController.updateSpecialties = async (req, res) => {
             isAvailable,
         } = req.body
 
-        const updatedData = {
-            specialtyName,
-            description,
-            isAvailable,
-        }
+        const updatedData = await specialtyModel.findByIdAndUpdate(req.params.id,
+            {
+                specialtyName,
+                description,
+                isAvailable,
+            },
+            { new: true },);
 
-        if (updatedData) {
-            return res.status(404).json({message: "specialty not found"})
+        if (!updatedData) {
+            return res.status(404).json({ message: "specialty not found" })
         }
-        return res.status(200).json({message: "student updated"})
+        return res.status(200).json({ message: "student updated" })
     } catch (error) {
         return res.status(500).json({ message: "Internal server error" });
     }

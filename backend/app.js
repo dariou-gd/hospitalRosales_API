@@ -4,6 +4,8 @@ import cookieParser from "cookie-parser";
 //Todos los imports de routes
 import patientRoutes from "./src/routes/patients.js"
 import specialtyRoutes from "./src/routes/specialties.js"
+import quoteRoutes from "./src/routes/quotes.js"
+import fileRoutes from "./src/routes/files.js"
 import registerPatientRoutes from "./src/routes/registerPatients.js"
 
 
@@ -25,6 +27,8 @@ app.use(express.json());
 //todas las rutas
 app.use("/api/patients", patientRoutes)
 app.use("/api/specialties", specialtyRoutes)
+app.use("/api/quotes", quoteRoutes)
+app.use("/api/files", fileRoutes)
 app.use("/api/registerPatients", registerPatientRoutes)
 
 

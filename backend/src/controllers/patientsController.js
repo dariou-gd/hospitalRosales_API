@@ -6,7 +6,7 @@ import {v2 as cloudinary} from "cloudinary"
 patientsController.getPatients = async (req, res) => {
     try {
         const patients = await patientsModel.find();
-        return res.status(200).json(students);
+        return res.status(200).json(patients);
     } catch (error) {
         return res.status(500).json({message: "Internal server error"});
     }

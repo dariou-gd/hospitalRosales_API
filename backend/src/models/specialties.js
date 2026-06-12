@@ -14,4 +14,4 @@ const specialtySchema = new Schema(
     }
 )
 
-export default model("specialty", specialtySchema)
+export default model("specialties", specialtySchema)

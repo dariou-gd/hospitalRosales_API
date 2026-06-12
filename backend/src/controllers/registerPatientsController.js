@@ -78,7 +78,8 @@ registerPatientController.registerPatient = async (req, res) => {
                 console.log("Error sending email: " + error);
                 return res.status(500).json({message: "Error sending verification email"});
             }
-            res.status(200).json({message: "Error sent: " + info.response});
+            res.status(200).json({message: "Error sent: ",
+                info: info.response});
         })
     } catch (error) {
         console.log(error)
